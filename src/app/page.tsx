@@ -1,69 +1,121 @@
-import Image from "next/image";
+import {
+  LayoutGrid,
+  Lightbulb,
+  MessageCircle,
+  Share2,
+  Smartphone,
+  Sparkles,
+  ThumbsUp,
+  Users,
+  Zap,
+} from "lucide-react";
+import CreateSessionButton from "@/components/CreateSessionButton";
+
+const steps = [
+  {
+    icon: Sparkles,
+    title: "أنشئ الجلسة",
+    text: "اضغط زر الإنشاء وستحصل فورًا على رابطين: رابط لمشاركته مع الأعضاء، ورابط المسؤول يبقى معك.",
+  },
+  {
+    icon: Share2,
+    title: "شارك الرابط",
+    text: "أرسل رابط الجلسة لأعضاء فريقك عبر أي تطبيق. لا يحتاج أحد إلى تسجيل أو كلمة مرور.",
+  },
+  {
+    icon: LayoutGrid,
+    title: "تنقّل بين المواضيع",
+    text: "اسحب الشاشة يمينًا للانتقال إلى الموضوع التالي، ويسارًا للرجوع، أو اضغط زر الشبكة لعرض كل المواضيع.",
+  },
+  {
+    icon: ThumbsUp,
+    title: "أضف أفكارًا وصوّت",
+    text: "اكتب أفكارك في كل موضوع، أعطِ إعجابك أو عدم إعجابك لأفكار الآخرين، وعلّق عليها لتطويرها.",
+  },
+];
+
+const features = [
+  { icon: Zap, title: "بدون تسجيل", text: "افتح الرابط وابدأ فورًا" },
+  { icon: Smartphone, title: "مصمم للجوال", text: "تجربة سريعة ومريحة" },
+  { icon: Users, title: "جماعي فوري", text: "تتحدّث الأفكار والتصويتات خلال ثوانٍ" },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+    <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col">
+      <section className="relative overflow-hidden bg-gradient-to-bl from-indigo-600 via-violet-600 to-fuchsia-600 px-6 pb-16 pt-14 text-white">
+        <div className="pointer-events-none absolute -top-16 -start-16 size-56 rounded-full bg-white/10 blur-2xl" />
+        <div className="pointer-events-none absolute -bottom-10 -end-10 size-48 rounded-full bg-fuchsia-300/20 blur-2xl" />
+        <div className="relative flex flex-col items-center text-center">
+          <div className="grid size-20 place-items-center rounded-3xl bg-white/15 ring-1 ring-white/30 backdrop-blur">
+            <Lightbulb size={40} className="text-amber-200" />
+          </div>
+          <h1 className="mt-5 text-3xl font-black leading-relaxed">
+            عصف ذهني جماعي
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="mt-2 text-sm leading-7 text-indigo-100">
+            أنشئ جلسة، شارك الرابط، واجمعوا الأفكار في مواضيع متعددة مع تصويت
+            وتعليقات — بدون تسجيل.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+      </section>
+
+      <section className="-mt-8 px-5">
+        <CreateSessionButton />
+      </section>
+
+      <section className="mt-10 px-5">
+        <h2 className="mb-4 text-lg font-extrabold text-slate-900">
+          كيف تستخدم المنصة؟
+        </h2>
+        <ol className="space-y-3">
+          {steps.map((step, i) => (
+            <li
+              key={step.title}
+              className="flex gap-3 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm"
+            >
+              <div className="relative shrink-0">
+                <div className="grid size-11 place-items-center rounded-xl bg-indigo-50 text-indigo-600">
+                  <step.icon size={22} />
+                </div>
+                <span className="absolute -top-1.5 -start-1.5 grid size-5 place-items-center rounded-full bg-indigo-600 text-[10px] font-black text-white">
+                  {i + 1}
+                </span>
+              </div>
+              <div className="min-w-0">
+                <h3 className="font-extrabold text-slate-800">{step.title}</h3>
+                <p className="mt-1 text-[13px] leading-6 text-slate-500">
+                  {step.text}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="mt-8 grid grid-cols-3 gap-2 px-5">
+        {features.map((f) => (
+          <div
+            key={f.title}
+            className="flex flex-col items-center rounded-2xl border border-slate-200/80 bg-white p-3 text-center shadow-sm"
           >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            <f.icon size={20} className="text-violet-600" />
+            <span className="mt-2 text-xs font-extrabold text-slate-800">
+              {f.title}
+            </span>
+            <span className="mt-0.5 text-[10px] leading-4 text-slate-400">
+              {f.text}
+            </span>
+          </div>
+        ))}
+      </section>
+
+      <section className="mt-10 mb-0 flex flex-1 items-end px-5 pb-8">
+        <div className="flex w-full items-center justify-center gap-2 rounded-2xl bg-slate-100 py-4 text-xs text-slate-400">
+          <MessageCircle size={14} />
+          كل فكرة قابلة للتصويت والتعليق — والتعديل متاح لصاحبها فقط
         </div>
-      </main>
-    </div>
+      </section>
+    </main>
   );
 }
